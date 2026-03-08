@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %} Movie List {% endblock %}
+{% load static %}
+{% block content %}
+<div class="page-header">
+    <h1>My Movie Collection</h1>
+    <a href="{% url 'add' %}" class="btn btn-primary">+ Add New Movie</a>
+</div>
+
+<div class="movie-grid">
+    {% for movie in movies %}
+    <div class="movie-card">
+        <h2>{{ movie.title }}</h2>
+        <p><strong>Director:</strong> {{ movie.director }}</p>
+        <p><strong>Description:</strong> {{ movie.description }} </p>
+        <!-- year removed -->
+        <p><strong>Rating:</strong> <span class="rating">{{ movie.rating }}/10</span></p>
+        
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <p>No movies yet. Add your first movie!</p>
+        <a href="{% url 'add' %}" class="btn btn-primary">Add a Movie</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

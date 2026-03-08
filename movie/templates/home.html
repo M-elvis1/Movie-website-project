@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Home - Movie Project{% endblock %}
+{% load static %}
+{% block content %}
+<section>
+     <div class="hero-content">
+        <h1>Welcome to MovieTracker</h1>
+        <p class="hero-description">
+            Keep track of all the movies you want to watch and have already watched.
+            Rate them, organize them, never forget a great film again!
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'movie_list' %}" class="btn btn-primary">View Movies</a>
+            <a href="{% url 'add' %}" class="btn btn-secondary">Add a Movie</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
